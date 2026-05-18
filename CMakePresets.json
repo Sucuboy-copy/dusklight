@@ -137,6 +137,28 @@
       ]
     },
     {
+      "name": "windows-x86-msvc",
+      "displayName": "Windows x86 (MSVC)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "architecture": {
+        "value": "Win32",
+        "strategy": "external"
+      },
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "cl",
+        "CMAKE_CXX_COMPILER": "cl",
+        "CMAKE_INSTALL_PREFIX": "${sourceDir}/build/install"
+      },
+      "vendor": {
+        "microsoft.com/VisualStudioSettings/CMake/1.0": {
+          "hostOS": [
+            "Windows"
+          ]
+        }
+      }
+    },
+    {
       "name": "windows-arm64-msvc",
       "displayName": "Windows ARM64 (MSVC)",
       "generator": "Ninja",
@@ -333,6 +355,17 @@
       ],
       "cacheVariables": {
         "ANDROID_ABI": "arm64-v8a"
+      }
+    },
+    {
+      "name": "android-armeabi-v7a",
+      "displayName": "Android (armeabi-v7a)",
+      "inherits": [
+        "android-base"
+      ],
+      "cacheVariables": {
+        "ANDROID_ABI": "armeabi-v7a",
+        "Rust_CARGO_TARGET": "armv7-linux-androideabi"
       }
     },
     {
@@ -679,6 +712,18 @@
       "targets": [
         "install"
       ]
+    },
+    {
+      "name": "android-armeabi-v7a",
+      "configurePreset": "android-armeabi-v7a",
+      "displayName": "Android (armeabi-v7a)",
+      "description": "Android (armeabi-v7a) release build with debug info"
+    },
+    {
+      "name": "windows-x86-msvc",
+      "configurePreset": "windows-x86-msvc",
+      "description": "Windows x86 (MSVC) build",
+      "displayName": "Windows x86 (MSVC)"
     }
   ]
 }

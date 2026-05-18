@@ -159,6 +159,22 @@
       }
     },
     {
+      "name": "windows-x86-msvc-debug",
+      "displayName": "Windows x86 (MSVC) Debug",
+      "inherits": [
+        "debug",
+        "windows-x86-msvc"
+      ]
+    },
+    {
+      "name": "windows-x86-msvc-relwithdebinfo",
+      "displayName": "Windows x86 (MSVC) RelWithDebInfo",
+      "inherits": [
+        "relwithdebinfo",
+        "windows-x86-msvc"
+      ]
+    },
+    {
       "name": "windows-arm64-msvc",
       "displayName": "Windows ARM64 (MSVC)",
       "generator": "Ninja",
@@ -714,16 +730,22 @@
       ]
     },
     {
+      "name": "windows-x86-msvc-debug",
+      "configurePreset": "windows-x86-msvc-debug",
+      "displayName": "Windows x86 (MSVC) Debug",
+      "description": "Windows x86 (MSVC) debug build"
+    },
+    {
+      "name": "windows-x86-msvc-relwithdebinfo",
+      "configurePreset": "windows-x86-msvc-relwithdebinfo",
+      "displayName": "Windows x86 (MSVC) RelWithDebInfo",
+      "description": "Windows x86 (MSVC) release build with debug info"
+    },
+    {
       "name": "android-armeabi-v7a",
       "configurePreset": "android-armeabi-v7a",
       "displayName": "Android (armeabi-v7a)",
       "description": "Android (armeabi-v7a) release build with debug info"
-    },
-    {
-      "name": "windows-x86-msvc",
-      "configurePreset": "windows-x86-msvc",
-      "description": "Windows x86 (MSVC) build",
-      "displayName": "Windows x86 (MSVC)"
     }
   ]
 }

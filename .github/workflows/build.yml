@@ -153,6 +153,11 @@ jobs:
             abi: arm64-v8a
             artifact_arch: arm64
             rust_target: aarch64-linux-android
+          - name: Clang armeabi-v7a
+            preset: x-android-ci-armeabi-v7a
+            abi: armeabi-v7a
+            artifact_arch: armv7
+            rust_target: armv7-linux-androideabi
 
     env:
       ANDROID_NDK_VERSION: "29.0.14206865"
@@ -221,6 +226,12 @@ jobs:
             msvc_arch: amd64
             vcpkg_arch: x64
             artifact_arch: x86_64
+          - name: MSVC x86
+            runner: windows-latest
+            preset: x86-msvc
+            msvc_arch: amd64_x86
+            vcpkg_arch: x86
+            artifact_arch: x86
           # - name: MSVC arm64
           #   runner: windows-11-arm
           #   preset: arm64-msvc

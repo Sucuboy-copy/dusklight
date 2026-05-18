@@ -137,6 +137,28 @@
       ]
     },
     {
+      "name": "windows-x86-msvc",
+      "displayName": "Windows x86 (MSVC)",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "architecture": {
+        "value": "Win32",
+        "strategy": "external"
+      },
+      "cacheVariables": {
+        "CMAKE_C_COMPILER": "cl",
+        "CMAKE_CXX_COMPILER": "cl",
+        "CMAKE_INSTALL_PREFIX": "${sourceDir}/build/install"
+      },
+      "vendor": {
+        "microsoft.com/VisualStudioSettings/CMake/1.0": {
+          "hostOS": [
+            "Windows"
+          ]
+        }
+      }
+    },
+    {
       "name": "windows-arm64-msvc",
       "displayName": "Windows ARM64 (MSVC)",
       "generator": "Ninja",
@@ -336,6 +358,17 @@
       }
     },
     {
+      "name": "android-armeabi-v7a",
+      "displayName": "Android (armeabi-v7a)",
+      "inherits": [
+        "android-base"
+      ],
+      "cacheVariables": {
+        "ANDROID_ABI": "armeabi-v7a",
+        "Rust_CARGO_TARGET": "armv7-linux-androideabi"
+      }
+    },
+    {
       "name": "android-x86_64",
       "displayName": "Android (x86_64)",
       "inherits": [
@@ -368,6 +401,17 @@
       "cacheVariables": {
         "ANDROID_ABI": "arm64-v8a",
         "Rust_CARGO_TARGET": "aarch64-linux-android"
+      }
+    },
+    {
+      "name": "x-android-ci-armeabi-v7a",
+      "binaryDir": "${sourceDir}/build/android-armeabi-v7a",
+      "inherits": [
+        "x-android-ci"
+      ],
+      "cacheVariables": {
+        "ANDROID_ABI": "armeabi-v7a",
+        "Rust_CARGO_TARGET": "armv7-linux-androideabi"
       }
     },
     {
@@ -469,6 +513,16 @@
           "value": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake"
         },
         "VCPKG_TARGET_TRIPLET": "x64-windows"
+      }
+    },
+    {
+      "name": "x-windows-ci-x86-msvc",
+      "inherits": [
+        "x-windows-ci",
+        "windows-x86-msvc"
+      ],
+      "cacheVariables": {
+        "VCPKG_TARGET_TRIPLET": "x86-windows"
       }
     },
     {
@@ -676,6 +730,36 @@
       "configurePreset": "x-windows-ci-arm64-msvc",
       "description": "(Internal) Windows CI MSVC arm64",
       "displayName": "(Internal) Windows CI MSVC arm64",
+      "targets": [
+        "install"
+      ]
+    },
+    {
+      "name": "android-armeabi-v7a",
+      "configurePreset": "android-armeabi-v7a",
+      "displayName": "Android (armeabi-v7a)",
+      "description": "Android (armeabi-v7a) release build with debug info"
+    },
+    {
+      "name": "windows-x86-msvc",
+      "configurePreset": "windows-x86-msvc",
+      "description": "Windows x86 (MSVC) build",
+      "displayName": "Windows x86 (MSVC)"
+    },
+    {
+      "name": "x-android-ci-armeabi-v7a",
+      "configurePreset": "x-android-ci-armeabi-v7a",
+      "description": "(Internal) Android CI armeabi-v7a",
+      "displayName": "(Internal) Android CI armeabi-v7a",
+      "targets": [
+        "dusklight"
+      ]
+    },
+    {
+      "name": "x-windows-ci-x86-msvc",
+      "configurePreset": "x-windows-ci-x86-msvc",
+      "description": "(Internal) Windows CI MSVC x86",
+      "displayName": "(Internal) Windows CI MSVC x86",
       "targets": [
         "install"
       ]
